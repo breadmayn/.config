@@ -102,8 +102,12 @@ done < <(/usr/bin/awk '
   $1 == "displaysleep" && profile { print profile, $2 }
 ' <<< "$POWER_SETTINGS")
 
-# Apply More Space directly, regardless of the Displays pane's list setting.
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if ! /usr/bin/python3 "$script_dir/remove-default-desktop-widgets.py"; then
+    echo 'Could not remove the preinstalled desktop widgets.' >&2
+fi
+
+# Apply More Space directly, regardless of the Displays pane's list setting.
 if ! /usr/bin/swift "$script_dir/set-display-resolution.swift"; then
     echo 'Could not apply More Space to the built-in display.' >&2
     exit 1
