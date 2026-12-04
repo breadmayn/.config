@@ -18,14 +18,18 @@ fi
 # --------------------------------------------------
 
 # Make Zsh's builtin completion initialization function available
+zmodload zsh/complist
 autoload -Uz compinit
 # Initializes the completion system
 compinit
 
 # Enables an interactive completion menu navigatable with arrow keys
 zstyle ':completion:*' menu select
-# Makes completion case-insensitive
-zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+# Try case-insensitive matches first, then partial words and substrings.
+zstyle ':completion:*' matcher-list 'm:{[:lower:][:upper:]}={[:upper:][:lower:]}' 'r:|=*' 'l:|=* r:|=*'
+
+# Complete at the cursor when editing an existing word.
+setopt COMPLETE_IN_WORD
 
 
 # --------------------------------------------------
