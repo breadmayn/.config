@@ -4,7 +4,9 @@
 # Unlike .zshenv and .zprofile, .zshrc is used to configure your interactive shell
 #
 
+# --------------------------------------------------
 # Propmt initialization
+# --------------------------------------------------
 if command -v starship >/dev/null 2>&1; then
     export STARSHIP_CONFIG="$HOME/.config/zsh/starship.toml"
     eval "$(starship init zsh)"
@@ -64,6 +66,15 @@ bindkey '^R' history-incremental-search-backward
 
 # Use Emacs-style keybindings.
 bindkey -e
+
+# Clear the screen and scrollback while preserving the current command line.
+clear-terminal() {
+    zle -I
+    printf '\033[H\033[2J\033[3J'
+    zle redisplay
+}
+zle -N clear-terminal
+bindkey '\e[99~' clear-terminal
 
 
 # --------------------------------------------------
