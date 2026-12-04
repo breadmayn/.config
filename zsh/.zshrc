@@ -67,6 +67,15 @@ bindkey '^R' history-incremental-search-backward
 # Use Emacs-style keybindings.
 bindkey -e
 
+# Treat slashes as word boundaries for Option+Backspace.
+backward-kill-path-word() {
+    local WORDCHARS=${WORDCHARS//\//}
+    zle backward-kill-word
+}
+zle -N backward-kill-path-word
+bindkey '\e^?' backward-kill-path-word
+bindkey '\e^H' backward-kill-path-word
+
 # Clear the screen and scrollback while preserving the current command line.
 clear-terminal() {
     zle -I
