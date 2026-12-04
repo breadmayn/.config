@@ -71,3 +71,7 @@ bindkey -e
 # --------------------------------------------------
 alias ls='ls -G'
 
+# use less for paged output and preserve terminal colors
+export PAGER=less
+export LESS=-R
+
